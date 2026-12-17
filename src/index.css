@@ -1,0 +1,716 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #08090C;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Lifelike 3D-feel character animations (compositor-only transform & opacity) */
+@keyframes idleSway {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateX(0deg) rotateY(-1.5deg) rotateZ(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(700px) translate3d(2px, -6px, 0) rotateX(2deg) rotateY(2deg) rotateZ(1.2deg) scale(1.015);
+  }
+  50% {
+    transform: perspective(700px) translate3d(0px, -9px, 0) rotateX(-1deg) rotateY(3deg) rotateZ(-0.5deg) scale(1.02);
+  }
+  75% {
+    transform: perspective(700px) translate3d(-2px, -4px, 0) rotateX(1.5deg) rotateY(-2.5deg) rotateZ(-1.2deg) scale(1.01);
+  }
+}
+
+@keyframes listeningLean {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, -2px, 0) rotateX(4deg) rotateY(-2deg) rotateZ(-2.5deg) scale(1.03);
+  }
+  50% {
+    transform: perspective(700px) translate3d(0, -5px, 0) rotateX(6deg) rotateY(2deg) rotateZ(-1deg) scale(1.045);
+  }
+}
+
+@keyframes thinkingTilt {
+  0%, 100% {
+    transform: perspective(700px) translate3d(-2px, -3px, 0) rotateY(-5deg) rotateZ(-3deg) scale(1.01);
+  }
+  50% {
+    transform: perspective(700px) translate3d(2px, -7px, 0) rotateY(5deg) rotateZ(3deg) scale(1.025);
+  }
+}
+
+@keyframes speakPulse {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateZ(0deg) scale(1);
+  }
+  20% {
+    transform: perspective(700px) translate3d(0, -5px, 0) rotateX(3deg) rotateZ(-1.6deg) scale(1.04);
+  }
+  45% {
+    transform: perspective(700px) translate3d(1px, 1px, 0) rotateZ(1.4deg) scale(0.99);
+  }
+  70% {
+    transform: perspective(700px) translate3d(-1px, -4px, 0) rotateX(-2deg) rotateZ(-1deg) scale(1.035);
+  }
+}
+
+/* Male: cool swagger torso groove anchored at feet */
+@keyframes speakBodyMale {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateY(-1deg) rotateZ(0deg) scaleX(1) scaleY(1);
+  }
+  22% {
+    transform: perspective(700px) translate3d(2px, -5px, 0) rotateY(4deg) rotateZ(1.8deg) scaleX(0.985) scaleY(1.025);
+  }
+  48% {
+    transform: perspective(700px) translate3d(-1px, 1px, 0) rotateY(-2deg) rotateZ(-1.2deg) scaleX(1.02) scaleY(0.98);
+  }
+  74% {
+    transform: perspective(700px) translate3d(-2px, -4px, 0) rotateY(-4deg) rotateZ(-1.8deg) scaleX(0.99) scaleY(1.02);
+  }
+}
+
+/* Female: energetic bouncy chibi groove anchored at boots */
+@keyframes speakBodyFemale {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateZ(0deg) scaleX(1) scaleY(1);
+  }
+  20% {
+    transform: perspective(700px) translate3d(-2px, -8px, 0) rotateY(-4deg) rotateZ(-2.6deg) scaleX(0.975) scaleY(1.038);
+  }
+  44% {
+    transform: perspective(700px) translate3d(0px, 2px, 0) rotateY(0deg) rotateZ(0.8deg) scaleX(1.03) scaleY(0.968);
+  }
+  68% {
+    transform: perspective(700px) translate3d(2px, -7px, 0) rotateY(4deg) rotateZ(2.6deg) scaleX(0.978) scaleY(1.035);
+  }
+}
+
+/* Articulated head bob relative to neck */
+@keyframes speakHeadMale {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateZ(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translate3d(1px, -3px, 0) rotateZ(-2.5deg) rotateY(4deg);
+  }
+  55% {
+    transform: translate3d(-1px, 2px, 0) rotateZ(2deg) rotateY(-3deg);
+  }
+  80% {
+    transform: translate3d(0px, -2px, 0) rotateZ(-1.5deg) rotateY(2deg);
+  }
+}
+
+@keyframes speakHeadFemale {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateZ(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translate3d(-1.5px, -4px, 0) rotateZ(3.5deg) rotateY(-4deg);
+  }
+  52% {
+    transform: translate3d(1px, 2px, 0) rotateZ(-2.5deg) rotateY(3deg);
+  }
+  78% {
+    transform: translate3d(1.5px, -3px, 0) rotateZ(3deg) rotateY(4deg);
+  }
+}
+
+/* User voice listening body reactions (Male vs Female) */
+@keyframes listenBodyMale {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, -1px, 0) rotateX(4deg) rotateY(3deg) rotateZ(1.5deg) scale(1.02);
+  }
+  50% {
+    transform: perspective(700px) translate3d(1px, -4px, 0) rotateX(7deg) rotateY(6deg) rotateZ(2.8deg) scale(1.035);
+  }
+}
+
+@keyframes listenBodyFemale {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, -2px, 0) rotateX(5deg) rotateY(-3deg) rotateZ(-2.2deg) scale(1.025);
+  }
+  50% {
+    transform: perspective(700px) translate3d(-1px, -6px, 0) rotateX(8deg) rotateY(-6deg) rotateZ(-3.5deg) scale(1.045);
+  }
+}
+
+/* Durona fierce speaking motion */
+@keyframes duronaFierceSpeak {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateZ(0deg) scale(1.02);
+  }
+  18% {
+    transform: perspective(700px) translate3d(-3px, -7px, 0) rotateX(6deg) rotateZ(-3.2deg) scaleX(0.98) scaleY(1.06);
+  }
+  40% {
+    transform: perspective(700px) translate3d(3px, 2px, 0) rotateX(-2deg) rotateZ(2.8deg) scaleX(1.04) scaleY(0.97);
+  }
+  65% {
+    transform: perspective(700px) translate3d(-2px, -6px, 0) rotateX(5deg) rotateZ(-2.5deg) scaleX(0.985) scaleY(1.055);
+  }
+  85% {
+    transform: perspective(700px) translate3d(2px, -2px, 0) rotateZ(1.8deg) scale(1.03);
+  }
+}
+
+/* Natural blink for eyes / sunglasses shimmer */
+@keyframes characterBlink {
+  0%, 91%, 100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  95% {
+    transform: scaleY(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sunglassesSweep {
+  0%, 70%, 100% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  94% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes celebrateJump {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(700px) translate3d(0, -18px, 0) rotateY(-10deg) rotateZ(-4deg) scale(1.08);
+  }
+  50% {
+    transform: perspective(700px) translate3d(0, -6px, 0) rotateY(0deg) rotateZ(3deg) scale(1.02);
+  }
+  75% {
+    transform: perspective(700px) translate3d(0, -15px, 0) rotateY(10deg) rotateZ(4deg) scale(1.07);
+  }
+}
+
+@keyframes angryShake {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0, 0) rotateZ(0deg) scale(1.05);
+  }
+  15% {
+    transform: perspective(700px) translate3d(-6px, -3px, 0) rotateZ(-3deg) scale(1.08);
+  }
+  30% {
+    transform: perspective(700px) translate3d(6px, 2px, 0) rotateZ(3deg) scale(1.07);
+  }
+  45% {
+    transform: perspective(700px) translate3d(-5px, -2px, 0) rotateZ(-2.5deg) scale(1.08);
+  }
+  60% {
+    transform: perspective(700px) translate3d(5px, 1px, 0) rotateZ(2.5deg) scale(1.06);
+  }
+  75% {
+    transform: perspective(700px) translate3d(-3px, -2px, 0) rotateZ(-1.5deg) scale(1.07);
+  }
+}
+
+@keyframes surprisedPop {
+  0% {
+    transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: perspective(700px) translate3d(0, -12px, 0) rotateX(-6deg) scale(1.11);
+  }
+  70% {
+    transform: perspective(700px) translate3d(0, 2px, 0) rotateX(2deg) scale(0.98);
+  }
+  100% {
+    transform: perspective(700px) translate3d(0, -3px, 0) scale(1.03);
+  }
+}
+
+@keyframes teaseGiggle {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0, 0) rotateZ(0deg) scale(1.02);
+  }
+  25% {
+    transform: perspective(700px) translate3d(-4px, -7px, 0) rotateZ(-4deg) scale(1.05);
+  }
+  50% {
+    transform: perspective(700px) translate3d(0px, -2px, 0) rotateZ(0deg) scale(1.01);
+  }
+  75% {
+    transform: perspective(700px) translate3d(4px, -7px, 0) rotateZ(4deg) scale(1.05);
+  }
+}
+
+@keyframes gazeShiftMotion {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, -2px, 0) rotateY(0deg) rotateZ(0deg) scale(1.02);
+  }
+  25% {
+    transform: perspective(700px) translate3d(6px, -4px, 0) rotateY(14deg) rotateZ(2.5deg) scale(1.04);
+  }
+  55% {
+    transform: perspective(700px) translate3d(-6px, -4px, 0) rotateY(-14deg) rotateZ(-2.5deg) scale(1.04);
+  }
+  80% {
+    transform: perspective(700px) translate3d(3px, -2px, 0) rotateY(7deg) rotateZ(1deg) scale(1.03);
+  }
+}
+
+@keyframes empathyNod {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0px, 0) rotateX(0deg) rotateZ(-1deg) scale(1.01);
+  }
+  40% {
+    transform: perspective(700px) translate3d(0, 4px, 0) rotateX(7deg) rotateZ(1.5deg) scale(1.035);
+  }
+  75% {
+    transform: perspective(700px) translate3d(0, -2px, 0) rotateX(-2deg) rotateZ(-1deg) scale(1.02);
+  }
+}
+
+@keyframes floatBubble {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes cuePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes auraPulseRing {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+/* Articulated Hair & Pigtails Motion */
+@keyframes hairFlowMale {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scaleY(1);
+  }
+  30% {
+    transform: translate3d(-1.5px, -2.5px, 0) rotateZ(-2.5deg) scaleY(1.03);
+  }
+  65% {
+    transform: translate3d(1.5px, 1px, 0) rotateZ(2.5deg) scaleY(0.98);
+  }
+}
+
+@keyframes pigtailLeftSwing {
+  0%, 100% {
+    transform: rotateZ(0deg) scaleY(1);
+  }
+  25% {
+    transform: rotateZ(9deg) translateY(-2px) scaleY(1.03);
+  }
+  65% {
+    transform: rotateZ(-6deg) translateY(1px) scaleY(0.98);
+  }
+}
+
+@keyframes pigtailRightSwing {
+  0%, 100% {
+    transform: rotateZ(0deg) scaleY(1);
+  }
+  25% {
+    transform: rotateZ(-9deg) translateY(-2px) scaleY(1.03);
+  }
+  65% {
+    transform: rotateZ(6deg) translateY(1px) scaleY(0.98);
+  }
+}
+
+/* Articulated Arm Gestures (Both Male & Female) */
+@keyframes armPumpLeft {
+  0%, 100% {
+    transform: rotateZ(0deg) translate3d(0, 0, 0);
+  }
+  35% {
+    transform: rotateZ(-8deg) translate3d(-2px, -4px, 0) scale(1.03);
+  }
+  70% {
+    transform: rotateZ(4deg) translate3d(1px, 1px, 0);
+  }
+}
+
+@keyframes armPumpRight {
+  0%, 100% {
+    transform: rotateZ(0deg) translate3d(0, 0, 0);
+  }
+  35% {
+    transform: rotateZ(8deg) translate3d(2px, -4px, 0) scale(1.03);
+  }
+  70% {
+    transform: rotateZ(-4deg) translate3d(-1px, 1px, 0);
+  }
+}
+
+@keyframes armWaveGesture {
+  0%, 100% {
+    transform: rotateZ(0deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotateZ(18deg) translate3d(4px, -9px, 0) scale(1.05);
+  }
+  50% {
+    transform: rotateZ(-6deg) translate3d(-2px, -4px, 0);
+  }
+  75% {
+    transform: rotateZ(16deg) translate3d(3px, -8px, 0) scale(1.04);
+  }
+}
+
+@keyframes armPointGesture {
+  0%, 100% {
+    transform: rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: rotateZ(-14deg) translate3d(-5px, -7px, 0) scale(1.09);
+  }
+  65% {
+    transform: rotateZ(-9deg) translate3d(-3px, -4px, 0) scale(1.06);
+  }
+}
+
+/* Grimace (Careta) Squish Motion */
+@keyframes grimaceSquish {
+  0%, 100% {
+    transform: perspective(700px) translate3d(0, 0, 0) rotateZ(0deg) skewX(0deg) scale(1);
+  }
+  20% {
+    transform: perspective(700px) translate3d(-4px, -4px, 0) rotateZ(-5deg) skewX(4deg) scaleX(1.06) scaleY(0.95);
+  }
+  50% {
+    transform: perspective(700px) translate3d(4px, 2px, 0) rotateZ(5deg) skewX(-4deg) scaleX(0.95) scaleY(1.05);
+  }
+  80% {
+    transform: perspective(700px) translate3d(-2px, -3px, 0) rotateZ(-3deg) skewX(2deg) scale(1.03);
+  }
+}
+
+@keyframes pupilLookAround {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(3.5px, -1px);
+  }
+  60% {
+    transform: translate(-3.5px, 0.5px);
+  }
+}
+
+.animate-idle-sway {
+  animation: idleSway 4.2s ease-in-out infinite;
+}
+
+.animate-listening {
+  animation: listeningLean 1.1s ease-in-out infinite;
+}
+
+.animate-listening-male {
+  animation: listenBodyMale 0.95s ease-in-out infinite;
+}
+
+.animate-listening-female {
+  animation: listenBodyFemale 0.85s ease-in-out infinite;
+}
+
+.animate-thinking {
+  animation: thinkingTilt 1.5s ease-in-out infinite;
+}
+
+.animate-speak-pulse {
+  animation: speakPulse 0.34s ease-in-out infinite;
+}
+
+.animate-speak-male {
+  animation: speakBodyMale 0.56s ease-in-out infinite;
+}
+
+.animate-speak-female {
+  animation: speakBodyFemale 0.46s ease-in-out infinite;
+}
+
+.animate-speak-durona {
+  animation: duronaFierceSpeak 0.36s ease-in-out infinite;
+}
+
+.animate-head-speak-male {
+  animation: speakHeadMale 0.48s ease-in-out infinite;
+}
+
+.animate-head-speak-female {
+  animation: speakHeadFemale 0.42s ease-in-out infinite;
+}
+
+.animate-character-blink {
+  animation: characterBlink 3.9s ease-in-out infinite;
+}
+
+.animate-sunglasses-sweep {
+  animation: sunglassesSweep 3.4s ease-in-out infinite;
+}
+
+.animate-hair-male {
+  animation: hairFlowMale 1.8s ease-in-out infinite;
+}
+
+.animate-pigtail-left {
+  animation: pigtailLeftSwing 1.4s ease-in-out infinite;
+}
+
+.animate-pigtail-right {
+  animation: pigtailRightSwing 1.4s ease-in-out infinite;
+}
+
+.animate-arm-pump-left {
+  animation: armPumpLeft 0.72s ease-in-out infinite;
+}
+
+.animate-arm-pump-right {
+  animation: armPumpRight 0.72s ease-in-out infinite;
+}
+
+.animate-arm-wave {
+  animation: armWaveGesture 0.75s ease-in-out infinite;
+}
+
+.animate-arm-point {
+  animation: armPointGesture 0.65s ease-in-out infinite;
+}
+
+.animate-grimace {
+  animation: grimaceSquish 0.55s ease-in-out 2;
+}
+
+.animate-pupil-look {
+  animation: pupilLookAround 1.3s ease-in-out infinite;
+}
+
+.animate-celebrate {
+  animation: celebrateJump 0.75s ease-in-out 2;
+}
+
+.animate-angry {
+  animation: angryShake 0.42s ease-in-out 2;
+}
+
+.animate-surprised {
+  animation: surprisedPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tease {
+  animation: teaseGiggle 0.55s ease-in-out 2;
+}
+
+.animate-gaze-shift {
+  animation: gazeShiftMotion 0.9s ease-in-out 2;
+}
+
+.animate-empathy {
+  animation: empathyNod 1.2s ease-in-out 2;
+}
+
+.animate-float-bubble {
+  animation: floatBubble 3.2s ease-in-out infinite;
+}
+
+.animate-cue-pop {
+  animation: cuePopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-aura-ring {
+  animation: auraPulseRing 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-idle-sway,
+  .animate-listening,
+  .animate-listening-male,
+  .animate-listening-female,
+  .animate-thinking,
+  .animate-speak-pulse,
+  .animate-speak-male,
+  .animate-speak-female,
+  .animate-speak-durona,
+  .animate-head-speak-male,
+  .animate-head-speak-female,
+  .animate-character-blink,
+  .animate-sunglasses-sweep,
+  .animate-hair-male,
+  .animate-pigtail-left,
+  .animate-pigtail-right,
+  .animate-arm-pump-left,
+  .animate-arm-pump-right,
+  .animate-arm-wave,
+  .animate-arm-point,
+  .animate-grimace,
+  .animate-pupil-look,
+  .animate-celebrate,
+  .animate-angry,
+  .animate-surprised,
+  .animate-tease,
+  .animate-gaze-shift,
+  .animate-empathy,
+  .animate-float-bubble,
+  .animate-aura-ring {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* App-wide fluid motion animations */
+@keyframes tonicsScreenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tonicsModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tonicsCardBreath {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes tonicsShimmerSlide {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.tonics-screen-enter {
+  animation: tonicsScreenEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tonics-modal-pop {
+  animation: tonicsModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tonics-card-float {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.tonics-card-float:hover {
+  transform: translateY(-3px);
+}
+
+button,
+[role="button"] {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  transform: scale(0.965);
+}
+
+@keyframes accessoryFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+
+@keyframes accessoryShimmer {
+  0% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px currentColor);
+  }
+  100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+}
+
+.animate-accessory-float {
+  animation: accessoryFloat 2.6s ease-in-out infinite;
+}
+
+.animate-accessory-shimmer {
+  animation: accessoryShimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tonics-screen-enter,
+  .tonics-modal-pop {
+    animation: none !important;
+  }
+  .tonics-card-float:hover,
+  button:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+

@@ -1,0 +1,13 @@
+{
+  "name": "Remix Tonics - AI Language Tutor",
+  "description": "Tutora de idiomas com inteligencia artificial para conversacao por voz em tempo real, quiz, licoes e memoria persistente.",
+  "requestFramePermissions": [
+    "microphone",
+    "audioCapture",
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
