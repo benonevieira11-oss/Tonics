@@ -20,7 +20,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps npm install --legacy-peer-deps
+        run: bun install
 
       - name: Build web app
         run: npm run build --if-present
@@ -45,3 +45,4 @@ jobs:
         with:
           name: app-debug
           path: android/app/build/outputs/apk/debug/*.apk
+          
